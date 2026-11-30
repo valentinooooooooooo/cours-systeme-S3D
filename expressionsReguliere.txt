@@ -1,0 +1,30 @@
+1)
+Pour utiliser les expressions régulières en Java, il faut importer les classes du package java.util.regex, principalement :
+* Pattern (java.util.regex.Pattern) : permet de compiler une expression régulière.
+* Matcher (java.util.regex.Matcher) : permet d'analyser une chaîne de caractères à l'aide d'un objet Pattern.
+* (Optionnel) PatternSyntaxException (java.util.regex.PatternSyntaxException) : exception levée en cas d'erreur de syntaxe dans l'expression régulière.
+
+2)
+il faut suivre trois étapes principales :
+Compiler l'expression régulière sous forme d'objet Pattern grâce à la méthode statique Pattern.compile().
+Créer un objet Matcher en associant ce Pattern à la chaîne de caractères à analyser avec la méthode pattern.matcher().
+Effectuer la recherche ou la vérification sur le Matcher à l'aide de méthodes comme matches() (correspondance totale), find() (recherche d'occurrences) ou replaceAll() (remplacement).
+Exemple : 
+Pattern p = Pattern.compile("\\d{4}"); 
+Matcher m = p.matcher("2026");
+boolean estValide = m.matches();
+
+3)
+Les deux moyens permettent de vérifier si une chaîne correspond à un motif, mais ils s'utilisent différemment selon le besoin :
+1. Via la méthode matches() directement sur la classe String (approche simple et rapide) :
+o Elle s'appelle directement sur une chaîne de caractères en passant l'expression régulière en paramètre : chaine.matches(regex).
+o Avantage : Très concis (une seule ligne), idéal pour une vérification ponctuelle.
+o Inconvénient : L'expression régulière est recompilée à chaque appel, ce qui est moins performant dans une boucle, et cela ne vérifie que la correspondance globale de toute la chaîne.
+2. Via les classes Pattern et Matcher du package java.util.regex (approche complète et performante) :
+o On compile d'abord le motif avec Pattern.compile(), puis on utilise un Matcher.
+o Avantages :
+* Performance : On compile l'expression une seule fois pour la réutiliser sur plusieurs chaînes.
+* Fonctionnalités avancées : Permet de chercher des sous-chaînes (find()), d'extraire des groupes capturants (group()), ou de définir des options (ex : insensibilité à la casse avec Pattern.CASE_INSENSITIVE).
+
+
+
